@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true # Auto-detect services from Eureka
+          lower-case-service-id: true
+      routes:
+        # 1. Route for Shipping Service (API)
+        - id: shipping-service
+          uri: lb://shipping-service  # "lb" = Load Balancer (looks up Eureka ID)
+          predicates:
+            - Path=/api/ships/** # If URL starts with /api/ships...
+
+        # 2. Route for Loading Service (API + UI)
+        - id: loading-service
+          uri: lb://loading-service
+          predicates:
+            - Path=/api/loading/**, /load-livestock/** # Route API and UI
+
+        # 3. Route for Tracking Service (API + UI)
+        - id: tracking-service
+          uri: lb://tracking-service
+          predicates:
+            - Path=/api/tracking/**, /dashboard/**, /tracking-ui/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="service_Registry" />
+        <module name="shipping_Service" />
+        <module name="api_gateway" />
+      </profile>
+      <profile name="Annotation profile for Auth_Service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+        </processorPath>
+        <module name="notification_Service" />
+        <module name="Auth-Service" />
+        <module name="tracking_service" />
+        <module name="loading_Service" />
+        <module name="finance_Service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="api-gateway" target="17" />
+      <module name="auth-service" target="17" />
+      <module name="auth_Service" target="17" />
+      <module name="discovery-server" target="17" />
+      <module name="finance-service" target="17" />
+      <module name="FinanceService" target="17" />
+      <module name="LoadingService" target="17" />
+      <module name="LoadingService (1)" target="17" />
+      <module name="NotificationService" target="17" />
+      <module name="shipping-service" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Auth-Service" options="-parameters" />
+      <module name="FinanceService" options="-parameters" />
+      <module name="LoadingService" options="-parameters" />
+      <module name="LoadingService (1)" options="-parameters" />
+      <module name="NotificationService" options="-parameters" />
+      <module name="api-gateway" options="-parameters" />
+      <module name="api_gateway" options="-parameters" />
+      <module name="auth-service" options="-parameters" />
+      <module name="auth_Service" options="-parameters" />
+      <module name="discovery-server" options="-parameters" />
+      <module name="finance-service" options="-parameters" />
+      <module name="finance_Service" options="-parameters" />
+      <module name="loading_Service" options="-parameters" />
+      <module name="notification_Service" options="-parameters" />
+      <module name="service_Registry" options="-parameters" />
+      <module name="shipping-service" options="-parameters" />
+      <module name="shipping_Service" options="-parameters" />
+      <module name="tracking_service" options="-parameters" />
+    </option>
+  </component>
+</project>
